@@ -1,0 +1,25 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile application and tests
+        run: |
+          mkdir -p out
+          javac -Xlint:all -d out src/main/java/com/javlon/cinema/*.java src/test/java/com/javlon/cinema/*.java
+      - name: Run booking tests
+        run: java -ea -cp out com.javlon.cinema.BookingServiceTest
